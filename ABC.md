@@ -1,0 +1,1 @@
+ABC is the encrypted game file format.
