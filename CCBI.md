@@ -1,0 +1,1 @@
+CCBI is a binary format used by CocosBuilder. CocosBuilder is **ONLY** available on MacOS, and there is currently no way of converting it since there is no windows program available.
