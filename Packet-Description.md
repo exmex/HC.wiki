@@ -12,6 +12,7 @@ int length;
  * \brief The Packet Command
  * \description Possible values are: 1 = CMSG_DoLogin, 12 = CMSG_SendInternalNotifyByProxy, 25 = CMSG_OnKickout, 34 = CMSG_SendPing, 35 = CMSG_SendProtoBuff)
  */
+int command;
 ```
 
 After the XProto header (Len + CMD) the specified function for a command is executed. Currently only CMSG_SendProtoBuff is being investigated
