@@ -59,8 +59,42 @@ byte count2;
 char uin[count2 * 256 + count1];
 
 /*
- * \brief The actual Protobuf Message encrypted with AES CBC with empty IV and the sessionKey as Key prepened with 'darogn' (If the sessionKey length < 9 [Since a AES key has to be 16] nullbytes get added to the end until it's 16)
+ * \brief Protobuf Message and magic numbers to calculate length of it encrypted with AES CBC with empty IV and the sessionKey as Key prepened with 'darogn' (If the sessionKey length < 9 [Since a AES key has to be 16] nullbytes get added to the end until it's 16)
  * \remark In Win32 it seems that it's always 123456789
  */
 byte encryptedCode[Length - Position];
+```
+
+### Decrypted Code
+
+```cpp
+/*
+ * \brief Magic Number used to calculate the length of the Protobuf message
+ */
+byte count1;
+
+/*
+ * \brief Magic Number used to calculate the length of the Protobuf message
+ */
+byte count1;
+
+/*
+ * \brief Magic Number used to calculate the length of the Protobuf message
+ */
+byte count2;
+
+/*
+ * \brief Magic Number used to calculate the length of the Protobuf message
+ */
+byte count3;
+
+/*
+ * \brief Magic Number used to calculate the length of the Protobuf message
+ */
+byte count4;
+
+/*
+ * \brief The actual Protobuf Message
+ */
+byte protoBufMessage[count4 * 256 * 256 * 256 + count3 * 256 * 256 + count2 * 256 + count1];
 ```
