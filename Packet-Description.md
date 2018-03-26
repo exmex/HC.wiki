@@ -45,13 +45,15 @@ int mode;
 
 /*
  * \brief Some magic number to calculate the uinLen
+ * \remark Although it says 'unsigned char' here. It is actually a byte (8-Bits)
  */
-byte count1;
+unsigned char count1;
 
 /*
  * \brief Some magic number to calculate the uinLen
+ * \remark Although it says 'unsigned char' here. It is actually a byte (8-Bits)
  */
-byte count2;
+unsigned char count2;
 
 /*
  * \brief The uin
@@ -61,8 +63,9 @@ char uin[count2 * 256 + count1];
 /*
  * \brief Protobuf Message and magic numbers to calculate length of it encrypted with AES CBC with empty IV and the sessionKey as Key prepened with 'darogn' (If the sessionKey length < 9 [Since a AES key has to be 16] nullbytes get added to the end until it's 16)
  * \remark In Win32 it seems that it's always 123456789
+ * \remark Although it says 'unsigned char' here. It is actually a byte (8-Bits)
  */
-byte encryptedCode[Length - Position];
+unsigned char encryptedCode[Length - Position];
 ```
 
 ### Decrypted Code
@@ -70,31 +73,31 @@ byte encryptedCode[Length - Position];
 ```cpp
 /*
  * \brief Magic Number used to calculate the length of the Protobuf message
+ * \remark Although it says 'unsigned char' here. It is actually a byte (8-Bits)
  */
-byte count1;
+unsigned char count1;
 
 /*
  * \brief Magic Number used to calculate the length of the Protobuf message
+ * \remark Although it says 'unsigned char' here. It is actually a byte (8-Bits)
  */
-byte count1;
+unsigned char count2;
 
 /*
  * \brief Magic Number used to calculate the length of the Protobuf message
+ * \remark Although it says 'unsigned char' here. It is actually a byte (8-Bits)
  */
-byte count2;
+unsigned char count3;
 
 /*
  * \brief Magic Number used to calculate the length of the Protobuf message
+ * \remark Although it says 'unsigned char' here. It is actually a byte (8-Bits)
  */
-byte count3;
-
-/*
- * \brief Magic Number used to calculate the length of the Protobuf message
- */
-byte count4;
+unsigned char count4;
 
 /*
  * \brief The actual Protobuf Message
+ * \remark Although it says 'unsigned char' here. It is actually a byte (8-Bits)
  */
-byte protoBufMessage[count4 * 256 * 256 * 256 + count3 * 256 * 256 + count2 * 256 + count1];
+unsigned char protoBufMessage[count4 * 256 * 256 * 256 + count3 * 256 * 256 + count2 * 256 + count1];
 ```
